@@ -417,6 +417,7 @@
   for (const lang of ["ar","fr","tr"]) { window.MedicalSpaceLanguages ||= {}; window.MedicalSpaceLanguages[lang] ||= {}; Object.assign(window.MedicalSpaceLanguages[lang], refreshedLabels[lang]); }
 
   for (const lang of ['ar','fr','tr']) Object.assign(window.MedicalSpaceLanguages[lang], window.MedicalSpaceLaunch?.[lang] || {});
+  for (const lang of ['ar','fr','tr']) Object.assign(window.MedicalSpaceLanguages[lang], window.MedicalSpaceAcademic?.[lang] || {});
   const translatedNodes = [...document.querySelectorAll('[data-i18n]')];
   const english = Object.fromEntries(translatedNodes.map(node => [node.dataset.i18n,
     [...node.childNodes].map(child => child.nodeName === 'BR' ? '\n' : child.textContent).join('')]));
